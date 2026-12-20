@@ -6,7 +6,7 @@
 
 int main(int argc, char** argv) {
     rerun::SpawnOptions opts;
-    opts.memory_limit = "512MB"; // rolling buffer; drop oldest frame when hit full (rerun default is store old frames up to 75% of system RAM)
+    opts.memory_limit = "2GB"; // rolling buffer; drop oldest frame when hit full (rerun default is store old frames up to 75% of system RAM)
 
     // launch the viewer and connect rerun
     const auto rec = rerun::RecordingStream("pixel_parallel");
@@ -24,8 +24,15 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    cv::Mat frame;
     const bool is_webcam = (argc <= 1);
+    if (is_webcam) {
+        cap.set(cv::CAP_PROP_FOURCC, cv::VideoWriter::fourcc('M', 'J', 'P', 'G')); // stream motion-jpeg if webcam supports 
+        cap.set(cv::CAP_PROP_FRAME_WIDTH, 1280); // change opencv's default: 640 x 480
+        cap.set(cv::CAP_PROP_FRAME_HEIGHT, 720);
+        cap.set(cv::CAP_PROP_FPS, 30); // aims for this target FPS
+    }
+
+    cv::Mat frame;
     for (int64_t i = 0; cap.read(frame) && !frame.empty(); ++i) {
         // flips camera for webcam
         if (is_webcam) {cv::flip(frame, frame, 1);}
