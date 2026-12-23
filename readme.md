@@ -12,6 +12,6 @@ cmake --build --preset default && ./build/app
 
 # window
 ```bash
-cmake --preset win-local #first time
-cmake --build --preset win-local && .\build\app.exe
+cmake --preset default #first time
+cmake --build --preset default && .\build\app.exe
 ```

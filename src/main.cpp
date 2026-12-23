@@ -66,7 +66,7 @@ int main(int argc, char** argv) {
 
     cv::Mat frame; //store current frame
 
-    for (std::int64_t i = 0; cap.read(frame) && !frame.empty(); ++i) {
+    for (std::int64_t i = 0; cap.read(frame); ++i) {
 
         //validate 8-bit > 3-channel image
         if (frame.type() != CV_8UC3) {
