@@ -10,8 +10,14 @@
 #include <string>
 
 #ifdef _WIN32 //headers when compiling for windows
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN //exclude rarely-used windows apis for faster compiles
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX //prevent windows min/max macros from breaking std::min & std::max
+#endif
 #include <windows.h>
-#include <shellapi.h> //windows header
+#include <shellapi.h> //windows header (ShellExecuteA)
 #endif
 
 constexpr std::string_view pink = "\033[95m";
