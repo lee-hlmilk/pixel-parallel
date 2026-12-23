@@ -1,4 +1,10 @@
-CMakeUserPresets.json
+deps/
+build/
+
+.cache/
+.opencv/
+
 .vscode/
 .DS_Store
-build/
+
+CMakeUserPresets.json
