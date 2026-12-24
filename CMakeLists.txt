@@ -31,7 +31,15 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(rerun_sdk) #download & configure rerun
 
-add_executable(app src/main.cpp) #create executable
+add_executable(app 
+    src/main.cpp
+    src/capture.cpp
+    src/visualiser.cpp
+) #create executable
+
+target_include_directories(app PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/include"
+)
 
 target_link_libraries(app PRIVATE
     rerun_sdk
