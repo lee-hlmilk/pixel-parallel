@@ -28,10 +28,21 @@ void openBrowser(const std::string& url) {
 
 //https://rerun.com/docs/log/sinks-and-modes
 //https://rerun.com/docs/visualize/extend#viewer-urls
-bool Visualiser::start(bool headless) {
+bool Visualiser::start(bool headless, std::string_view savePath) {
     if (headless) {return true;}
 
     rec_.emplace("pixel_parallel"); //initialise rerun
+
+    // for recording .rrd file
+    if (!savePath.empty()) {
+        if (const auto err = rec_->save(savePath); err.is_err()) {
+            std::cerr << "failed to save recording to " << savePath << ": " << err.description << "\n";
+            return false;
+        }
+        std::cout << pink << "recording to " << savePath << reset << "\n";
+        return true;
+    }
+
     rec_->serve_relay("127.0.0.1", 9876, "512MiB").value_or_exit();
     
     std::cout << pink << "press enter to open the viewer & start video..." << reset;
